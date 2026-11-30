@@ -18,6 +18,7 @@
       name: 'Pembe Lilyum & Kasımpatı Buketi',
       category: 'romantik',
       image: 'images/pembe-lilyum-ve-kasimpati-buketi.jpg',
+      description: 'Pembe oriental lilyumlar, beyaz ve pudra tonlarında kasımpatılar ile zarif güllerin gül kurusu ambalajla buluştuğu romantik buket.',
       careTip: 'Lilyum tomurcuklarının açması için oda sıcaklığında su kullanın. Çiçeklerin ömrünü uzatmak için polen keselerini nazikçe temizleyin; 7-10 gün tazeliğini korur.',
     },
     {
