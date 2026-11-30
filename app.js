@@ -85,36 +85,40 @@
 
     filtered.forEach((product) => {
       const card = document.createElement('div');
-      card.className = `product-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500`;
+      card.className = `product-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col`;
       card.dataset.category = product.category;
 
       card.innerHTML = `
         <!-- Görsel -->
-        <div class="relative overflow-hidden">
-          <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+        <div class="relative overflow-hidden aspect-[4/5] bg-cream/30">
+          <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" loading="lazy">
           <div class="absolute top-3 left-3">
-            <span class="bg-white/90 backdrop-blur-sm text-sage text-xs font-semibold px-3 py-1.5 rounded-full">${getCategoryLabel(product.category)}</span>
+            <span class="bg-white/90 backdrop-blur-sm text-sage text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm">${getCategoryLabel(product.category)}</span>
           </div>
           <!-- WhatsApp'tan Sor -->
-          <a href="https://wa.me/905050780924?text=${encodeURIComponent('Merhaba, "' + product.name + '" ürünü hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener" class="absolute top-3 right-3 w-9 h-9 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-[#25D366] hover:text-white text-sage" title="WhatsApp'tan Sor">
+          <a href="https://wa.me/905050780924?text=${encodeURIComponent('Merhaba, "' + product.name + '" ürünü hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener" class="absolute top-3 right-3 w-9 h-9 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-[#25D366] hover:text-white text-sage shadow-sm" title="WhatsApp'tan Sor">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm5.472 12.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
           </a>
         </div>
         <!-- İçerik -->
-        <div class="p-5">
-          <h3 class="font-serif text-lg font-semibold text-charcoal leading-tight mb-2">${product.name}</h3>
-          <p class="text-charcoal/50 text-sm leading-relaxed mb-3">${product.description}</p>
-          <!-- Bakım İpucu -->
-          <div class="care-tip inline-flex items-center gap-1 text-xs text-sage/70 mb-4 cursor-help" tabindex="0">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            Bakım İpucu
-            <span class="tip-content">${product.careTip}</span>
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-lg font-semibold text-charcoal leading-tight mb-2">${product.name}</h3>
+            <p class="text-charcoal/60 text-sm leading-relaxed mb-3">${product.description || ''}</p>
           </div>
-          <!-- Buton -->
-          <a href="https://wa.me/905050780924?text=${encodeURIComponent('Merhaba, "' + product.name + '" ürününü sipariş etmek istiyorum.')}" target="_blank" rel="noopener" class="w-full bg-sage hover:bg-sage-dark text-white text-sm font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-md">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm5.472 12.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
-            WhatsApp'tan Sipariş Ver
-          </a>
+          <div>
+            <!-- Bakım İpucu -->
+            <div class="care-tip inline-flex items-center gap-1.5 text-xs font-medium text-sage hover:text-sage-dark mb-4 cursor-help" tabindex="0">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Bakım İpucu</span>
+              <span class="tip-content">${product.careTip}</span>
+            </div>
+            <!-- Buton -->
+            <a href="https://wa.me/905050780924?text=${encodeURIComponent('Merhaba, "' + product.name + '" ürününü sipariş etmek istiyorum.')}" target="_blank" rel="noopener" class="w-full bg-sage hover:bg-sage-dark text-white text-sm font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-md">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm5.472 12.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+              WhatsApp'tan Sipariş Ver
+            </a>
+          </div>
         </div>
       `;
 

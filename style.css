@@ -72,6 +72,16 @@ body {
 .product-card:nth-child(7) { animation-delay: 0.35s; }
 .product-card:nth-child(8) { animation-delay: 0.4s; }
 
+/* ── Product Card Image Display ───────── */
+.product-card .aspect-\[4\/5\] {
+  aspect-ratio: 4 / 5;
+}
+@supports not (aspect-ratio: 4 / 5) {
+  .product-card .aspect-\[4\/5\] {
+    height: 380px;
+  }
+}
+
 /* ── Care Tip Tooltip ──────────────────── */
 .care-tip {
   position: relative;
