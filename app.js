@@ -6,7 +6,7 @@
  * ═══════════════════════════════════════════
  */
 
-;(function () {
+; (function () {
   'use strict';
 
   /* ─────────────────────────────────────────
@@ -15,67 +15,34 @@
   const PRODUCTS = [
     {
       id: 1,
-      name: 'Kırmızı Gül Aşk Buketi',
+      name: 'Pembe Lilyum & Kasımpatı Buketi',
       category: 'romantik',
-      image: 'https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=600&q=80',
-      description: 'Kadife kırmızı güllerden oluşan bu tutkulu buket, her yaprağıyla aşkınızı fısıldar. Zarif kraft ambalajıyla sevdiklerinizi büyüleyin.',
-      careTip: 'Saplarını çapraz kesin, suyu her gün değiştirin. Direkt güneşten uzak tutun; 7-10 gün boyunca canlılığını korur.',
+      image: 'images/pembe-lilyum-ve-kasimpati-buketi.jpg',
+      careTip: 'Lilyum tomurcuklarının açması için oda sıcaklığında su kullanın. Çiçeklerin ömrünü uzatmak için polen keselerini nazikçe temizleyin; 7-10 gün tazeliğini korur.',
     },
     {
       id: 2,
-      name: 'Bahar Esintisi Buketi',
-      category: 'dogumgunu',
-      image: 'https://images.unsplash.com/photo-1467839060708-7d12adf39e72?w=600&q=80',
-      description: 'Pembe şakayık, beyaz papatya ve lavanta dallarının neşeli buluşması. Doğum günlerine renk katan, gülümseten bir buket.',
-      careTip: 'Ilık suyla dolu vazo tercih edin. Yaprakları su seviyesinin altında bırakmayın. 5-8 gün tazeliğini korur.',
+      name: 'Büyülü Bahar Lilyum Buketi',
+      category: 'isteme',
+      image: 'images/beyaz-lilyum-lila-buketi.jpg',
+      description: 'Mis kokulu beyaz lilyumlar, pudra güller, lila kasımpatılar ve okaliptüs yapraklarıyla hazırlanan hacimli ve gösterişli özel gün buketi.',
+      careTip: 'Geniş ağızlı ve bol su alan bir vazo tercih edin. Sapları iki günde bir 1-2 cm çapraz keserek suyunu tazeleyin.',
     },
     {
       id: 3,
-      name: 'Beyaz Orkide Aranjmanı',
-      category: 'orkide',
-      image: 'https://images.unsplash.com/photo-1566873535350-a3f5c5d1efa4?w=600&q=80',
-      description: 'Tek dallı beyaz Phalaenopsis orkide, seramik saksısıyla zarif ve uzun ömürlü bir hediye. Ofis ve ev dekorasyonu için ideal.',
-      careTip: 'Haftada bir buz küpüyle sulayın. Dolaylı ışıkta tutun; çiçekleri aylar boyunca açık kalır.',
+      name: 'Güneş Enerjisi Sarı Buket',
+      category: 'dogumgunu',
+      image: 'images/sari-gunes-enerjisi-buketi.jpg',
+      description: 'Canlı sarı lilyumlar, sarı güller, ayçiçekleri ve aslanağzı çiçeklerinin kraft ve sarı ambalajla sunulduğu neşe dolu kutlama buketi.',
+      careTip: 'Bol su tüketen bir bukettir, vazo suyunu günlük kontrol edin. Direkt öğle güneşinden ve ısı kaynaklarından uzak tutun.',
     },
     {
       id: 4,
-      name: 'Söz & Nişan Aranjmanı',
-      category: 'isteme',
-      image: 'https://images.unsplash.com/photo-1522512115668-c09775d6f424?w=600&q=80',
-      description: 'Pudra pembesi güller, beyaz lisyantuslar ve gümüş yapraklarla süslenmiş özel gün aranjmanı. Söz ve nişan masanızın yıldızı.',
-      careTip: 'Serin ortamda saklayın, direkt klimaya maruz bırakmayın. Su seviyesini günlük kontrol edin.',
-    },
-    {
-      id: 5,
-      name: 'Görkemli Açılış Çelengi',
-      category: 'acilis',
-      image: 'https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=600&q=80',
-      description: 'Kırmızı ve beyaz karanfiller, büyük boy lilyumlar ve yeşilliklerle hazırlanan dikkat çekici açılış çelengi. Kurdelesi firmaya özel yazılır.',
-      careTip: 'Gölge ve serin bir alana yerleştirin. Günde bir kez tüm çiçekleri su ile spreyleyin.',
-    },
-    {
-      id: 6,
-      name: 'Pastel Rüya Buketi',
+      name: 'Peluş Ayıcıklı Kırmızı Gül Kutusu',
       category: 'romantik',
-      image: 'https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=600&q=80',
-      description: 'Şeftali tonlarında güller, krem rengi lisyantuslar ve okaliptüs dallarıyla hazırlanan romantik ve modern buket.',
-      careTip: 'Her iki günde bir sapların ucundan 1 cm kesin. Çiçek besini ekleyerek ömrünü 10 güne uzatabilirsiniz.',
-    },
-    {
-      id: 7,
-      name: 'Rengarenk Kutlama Sepeti',
-      category: 'dogumgunu',
-      image: 'https://images.unsplash.com/photo-1562690868-60bbe7293e94?w=600&q=80',
-      description: 'Sarı gerbera, turuncu güller ve mor kır çiçekleriyle hazırlanan hasır sepet aranjman. Her kutlamaya neşe katar.',
-      careTip: 'Sepetteki süngeri nemli tutun. Günde bir kez su ekleyin. Direkt ısı kaynağından uzak tutun.',
-    },
-    {
-      id: 8,
-      name: 'Çift Dallı Mor Orkide',
-      category: 'orkide',
-      image: 'https://images.unsplash.com/photo-1610397648930-477b8c7f0943?w=600&q=80',
-      description: 'Lüks seramik saksıda çift dallı mor orkide. Sofistike duruşuyla hem ev hem ofis ortamlarında zarif bir dokunuş.',
-      careTip: 'Haftalık 2-3 buz küpüyle sulama yeterli. Parlak ama dolaylı ışık alan bir köşeye koyun.',
+      image: 'images/pelus-ayicikli-kirmizi-gul-kutusu.jpg',
+      description: 'Sevimli beyaz peluş ayıcık eşliğinde, kadife dokulu kırmızı güllerle hazırlanan kalp detaylı "Seni Seviyorum" özel tasarım kutu aranjmanı.',
+      careTip: 'Güllerin içindeki çiçek süngerini kurumaya bırakmadan 2 günde bir azar azar su ekleyerek nemli tutun; yapraklara su değdirmeyin.',
     },
   ];
 
@@ -85,11 +52,11 @@
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => document.querySelectorAll(sel);
 
-  const navbar            = $('#navbar');
-  const mobileMenuToggle  = $('#mobile-menu-toggle');
-  const mobileMenu        = $('#mobile-menu');
-  const productsGrid      = $('#products-grid');
-  const faqAccordion      = $('#faq-accordion');
+  const navbar = $('#navbar');
+  const mobileMenuToggle = $('#mobile-menu-toggle');
+  const mobileMenu = $('#mobile-menu');
+  const productsGrid = $('#products-grid');
+  const faqAccordion = $('#faq-accordion');
 
   /* ─────────────────────────────────────────
      ÜRÜN KARTLARINI RENDER ET
@@ -98,6 +65,22 @@
     const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter);
 
     productsGrid.innerHTML = '';
+
+    if (filtered.length === 0) {
+      productsGrid.innerHTML = `
+        <div class="col-span-full text-center py-12 px-4 bg-white/60 rounded-2xl border border-sage/10">
+          <svg class="w-12 h-12 text-sage/40 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+          </svg>
+          <p class="text-charcoal/70 font-medium mb-2">Bu kategoride şu anda listelenen hazır ürün bulunmuyor.</p>
+          <p class="text-charcoal/50 text-sm mb-5">Özel sipariş ve stoktaki taze çeşitlerimiz için doğrudan WhatsApp üzerinden iletişime geçebilirsiniz.</p>
+          <a href="https://wa.me/905050780924?text=${encodeURIComponent('Merhaba, özel tasarım veya farklı çiçek çeşitleriniz hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-sage hover:bg-sage-dark text-white text-sm font-semibold py-2.5 px-5 rounded-full transition-all duration-300 shadow-sm">
+            WhatsApp ile Özel Sipariş Ver
+          </a>
+        </div>
+      `;
+      return;
+    }
 
     filtered.forEach((product) => {
       const card = document.createElement('div');
