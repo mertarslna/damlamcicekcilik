@@ -667,9 +667,71 @@
   }
 
   /* ─────────────────────────────────────────
+     KOLEKSİYON KARTLARI RASTGELE GÖRSEL
+  ───────────────────────────────────────── */
+  function getLastCategoryImages() {
+    try {
+      return JSON.parse(localStorage.getItem('damlam_category_images') || '{}');
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveLastCategoryImages(map) {
+    try {
+      localStorage.setItem('damlam_category_images', JSON.stringify(map));
+    } catch (_) {
+      // Depolama erişimi kısıtlıysa sessizce devam et
+    }
+  }
+
+  function randomizeCategoryImages() {
+    const lastImages = getLastCategoryImages();
+    const nextImages = { ...lastImages };
+
+    $$('.category-card[data-category]').forEach((card) => {
+      const category = card.dataset.category;
+      const img = card.querySelector('img');
+      if (!category || !img) return;
+
+      const candidates = [...new Set(
+        PRODUCTS.filter((p) => p.category === category && p.image).map((p) => p.image)
+      )];
+      if (candidates.length === 0) return;
+
+      const previous = lastImages[category];
+      const pool = candidates.length > 1 && previous
+        ? candidates.filter((src) => src !== previous)
+        : candidates;
+
+      const selected = pool[Math.floor(Math.random() * pool.length)];
+      const tried = new Set([selected]);
+
+      img.onerror = () => {
+        const remaining = candidates.filter((src) => !tried.has(src));
+        if (remaining.length === 0) {
+          img.onerror = null;
+          return;
+        }
+        const fallback = remaining[Math.floor(Math.random() * remaining.length)];
+        tried.add(fallback);
+        img.src = fallback;
+        nextImages[category] = fallback;
+        saveLastCategoryImages(nextImages);
+      };
+
+      img.src = selected;
+      nextImages[category] = selected;
+    });
+
+    saveLastCategoryImages(nextImages);
+  }
+
+  /* ─────────────────────────────────────────
      INIT
   ───────────────────────────────────────── */
   function init() {
+    randomizeCategoryImages();
     renderProducts('all');
     updateStoreStatus();
     initScrollReveal();
