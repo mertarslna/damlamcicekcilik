@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /CNAME
+Disallow: /README.md
+
+Sitemap: https://www.damlamcicekcilik.com.tr/sitemap.xml
