@@ -280,7 +280,7 @@
     renderPagination(filtered.length, totalPages);
 
     if (shouldScroll) {
-      document.getElementById('urunler')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      productsGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
