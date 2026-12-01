@@ -49,7 +49,7 @@
       id: 5,
       name: 'İnci Detaylı Beyaz Gül Gelin El Buketi',
       category: 'isteme',
-      image: '/images/incili-beyaz-gul-gelin-el-buketi.jpg',
+      image: 'images/incili-beyaz-gul-gelin-el-buketi.jpg',
       description: 'Saf beyaz güllerin zarif cipso çiçekleri ve inci şeritli beyaz tül ambalajla taçlandırıldığı; nikah, düğün ve özel çekimler için tasarlanan asil gelin el buketi.',
       careTip: 'Tören öncesine kadar saplarını az miktarda soğuk su dolu bir vazoda bekletin. Direkt güneşten ve sıcaktan uzak tutarak gün boyu taze kalmasını sağlayabilirsiniz.',
     },
@@ -279,8 +279,15 @@
 
     renderPagination(filtered.length, totalPages);
 
-    if (shouldScroll) {
-      productsGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (shouldScroll && productsGrid) {
+      requestAnimationFrame(() => {
+        const navHeight = navbar?.firstElementChild?.getBoundingClientRect().height || 80;
+        const targetTop = productsGrid.getBoundingClientRect().top + window.scrollY - navHeight - 12;
+        window.scrollTo({
+          top: Math.max(0, targetTop),
+          behavior: 'smooth',
+        });
+      });
     }
   }
 
