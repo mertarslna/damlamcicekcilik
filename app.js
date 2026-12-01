@@ -263,14 +263,6 @@
     },
     {
       id: 32,
-      name: 'Tropik Esinti Kırmızı Guzmanya',
-      category: 'dogumgunu',
-      image: 'images/dekoratif-ambalajli-kirmizi-guzmanya.jpg',
-      description: 'Gösterişli kırmızı çiçeği ve şık kırmızı saksı ambalajıyla yeni ev, terfi ve doğum günü kutlamaları için uzun ömürlü tropik salon bitkisi.',
-      careTip: 'Aydınlık ama doğrudan yakıcı güneş almayan bir ortamda tutun; yaprak ortasındaki hazneye haftada bir dinlendirilmiş su ekleyin.',
-    },
-    {
-      id: 33,
       name: 'Kırmızı Antoryum (Flamingo Çiçeği)',
       category: 'romantik',
       image: 'images/kirmizi-antoryum-saksi-cicegi.jpg',
@@ -278,7 +270,7 @@
       careTip: 'Toprağının üst yüzeyi kurudukça oda sıcaklığında su verin; nemli ortamları sever, yapraklarına ara sıra su püskürtebilirsiniz.',
     },
     {
-      id: 34,
+      id: 33,
       name: 'Hoş Geldin Bebek Balonlu Mavi Orkide',
       category: 'orkide',
       image: 'images/balonlu-mavi-orkide-bebek-aranjmani.jpg',
