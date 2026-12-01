@@ -47,11 +47,11 @@
     },
     {
       id: 5,
-      name: 'İnci Detaylı Beyaz Gül Buketi',
+      name: 'İnci Detaylı Beyaz Gül Gelin El Buketi',
       category: 'isteme',
-      image: 'images/incili-beyaz-gul-buketi.jpg',
-      description: 'Saf beyaz güllerin zarif cipso çiçekleri ve inci şeritli beyaz tül ambalajla taçlandırıldığı, söz ve nişan törenlerine yakışan asil buket.',
-      careTip: 'Serin ortamda tutun, suyunu iki günde bir tazeleyin ve yapraklarına doğrudan su püskürtmeyin; 7-10 gün canlılığını korur.',
+      image: '/images/incili-beyaz-gul-gelin-el-buketi.jpg',
+      description: 'Saf beyaz güllerin zarif cipso çiçekleri ve inci şeritli beyaz tül ambalajla taçlandırıldığı; nikah, düğün ve özel çekimler için tasarlanan asil gelin el buketi.',
+      careTip: 'Tören öncesine kadar saplarını az miktarda soğuk su dolu bir vazoda bekletin. Direkt güneşten ve sıcaktan uzak tutarak gün boyu taze kalmasını sağlayabilirsiniz.',
     },
     {
       id: 6,
