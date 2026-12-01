@@ -56,6 +56,27 @@ body {
   border-color: #A8B5A0;
 }
 
+/* ── Pagination Buttons ────────────────── */
+.pagination-btn {
+  background-color: #fff;
+  color: rgba(61, 61, 61, 0.7);
+  border: 1.5px solid rgba(168, 181, 160, 0.25);
+}
+.pagination-btn:hover:not(:disabled) {
+  background-color: rgba(168, 181, 160, 0.1);
+  color: #3D3D3D;
+  border-color: rgba(168, 181, 160, 0.45);
+}
+.pagination-btn.active {
+  background-color: #A8B5A0;
+  color: #fff;
+  border-color: #A8B5A0;
+}
+.pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 /* ── Product Cards ─────────────────────── */
 .product-card {
   opacity: 0;

@@ -193,17 +193,28 @@
   const mobileMenuToggle = $('#mobile-menu-toggle');
   const mobileMenu = $('#mobile-menu');
   const productsGrid = $('#products-grid');
+  const productsPagination = $('#products-pagination');
   const faqAccordion = $('#faq-accordion');
+
+  const ITEMS_PER_PAGE = 3;
+  let currentFilter = 'all';
+  let currentPage = 1;
 
   /* ─────────────────────────────────────────
      ÜRÜN KARTLARINI RENDER ET
   ───────────────────────────────────────── */
-  function renderProducts(filter = 'all') {
+  function renderProducts(filter = 'all', page = 1, shouldScroll = false) {
+    currentFilter = filter;
     const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter);
 
     productsGrid.innerHTML = '';
 
     if (filtered.length === 0) {
+      if (productsPagination) {
+        productsPagination.innerHTML = '';
+        productsPagination.classList.add('hidden');
+        productsPagination.classList.remove('flex');
+      }
       productsGrid.innerHTML = `
         <div class="col-span-full text-center py-12 px-4 bg-white/60 rounded-2xl border border-sage/10">
           <svg class="w-12 h-12 text-sage/40 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -219,7 +230,12 @@
       return;
     }
 
-    filtered.forEach((product) => {
+    const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
+    currentPage = Math.min(Math.max(1, page), totalPages);
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const paginatedItems = filtered.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+    paginatedItems.forEach((product) => {
       const card = document.createElement('div');
       card.className = `product-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col`;
       card.dataset.category = product.category;
@@ -260,6 +276,112 @@
 
       productsGrid.appendChild(card);
     });
+
+    renderPagination(filtered.length, totalPages);
+
+    if (shouldScroll) {
+      document.getElementById('urunler')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function getVisiblePageNumbers(current, total) {
+    if (total <= 7) {
+      return Array.from({ length: total }, (_, i) => i + 1);
+    }
+
+    const pages = [1];
+    if (current > 3) pages.push('...');
+
+    const start = Math.max(2, current - 1);
+    const end = Math.min(total - 1, current + 1);
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+
+    if (current < total - 2) pages.push('...');
+    pages.push(total);
+    return pages;
+  }
+
+  function renderPagination(totalItems, totalPages) {
+    if (!productsPagination) return;
+
+    if (totalPages <= 1) {
+      productsPagination.innerHTML = '';
+      productsPagination.classList.add('hidden');
+      productsPagination.classList.remove('flex');
+      return;
+    }
+
+    productsPagination.classList.remove('hidden');
+    productsPagination.classList.add('flex');
+
+    const startItem = (currentPage - 1) * ITEMS_PER_PAGE + 1;
+    const endItem = Math.min(currentPage * ITEMS_PER_PAGE, totalItems);
+    const pageNumbers = getVisiblePageNumbers(currentPage, totalPages);
+
+    const pagesMarkup = pageNumbers
+      .map((item) => {
+        if (item === '...') {
+          return '<span class="px-2 text-sm text-charcoal/40 select-none" aria-hidden="true">…</span>';
+        }
+        const isActive = item === currentPage;
+        return `
+          <button
+            type="button"
+            data-page="${item}"
+            class="pagination-btn ${isActive ? 'active shadow-sm' : ''} min-w-[2.5rem] h-10 px-3 rounded-full text-sm font-medium transition-all duration-300 flex items-center justify-center"
+            aria-label="Sayfa ${item}"
+            ${isActive ? 'aria-current="page"' : ''}
+          >
+            ${item}
+          </button>
+        `;
+      })
+      .join('');
+
+    productsPagination.innerHTML = `
+      <nav aria-label="Ürün sayfalama" class="flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          data-page="${currentPage - 1}"
+          class="pagination-btn h-10 px-3.5 sm:px-4 rounded-full text-sm font-medium transition-all duration-300 inline-flex items-center gap-1.5"
+          aria-label="Önceki sayfa"
+          ${currentPage === 1 ? 'disabled' : ''}
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span class="hidden sm:inline">Önceki</span>
+        </button>
+
+        ${pagesMarkup}
+
+        <button
+          type="button"
+          data-page="${currentPage + 1}"
+          class="pagination-btn h-10 px-3.5 sm:px-4 rounded-full text-sm font-medium transition-all duration-300 inline-flex items-center gap-1.5"
+          aria-label="Sonraki sayfa"
+          ${currentPage === totalPages ? 'disabled' : ''}
+        >
+          <span class="hidden sm:inline">Sonraki</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </nav>
+      <p class="text-xs sm:text-sm text-charcoal/50">${totalItems} üründen ${startItem}–${endItem} arası gösteriliyor</p>
+    `;
+
+    productsPagination.querySelectorAll('button[data-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        const targetPage = Number(btn.dataset.page);
+        if (targetPage && targetPage !== currentPage) {
+          renderProducts(currentFilter, targetPage, true);
+        }
+      });
+    });
   }
 
   function getCategoryLabel(cat) {
@@ -281,7 +403,7 @@
     btn.addEventListener('click', () => {
       $$('.filter-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      renderProducts(btn.dataset.filter);
+      renderProducts(btn.dataset.filter, 1);
     });
   });
 
@@ -298,7 +420,7 @@
         if (b.dataset.filter === cat) b.classList.add('active');
       });
       // Render filtered products
-      renderProducts(cat);
+      renderProducts(cat, 1);
       // Scroll to products
       document.getElementById('urunler')?.scrollIntoView({ behavior: 'smooth' });
     });
